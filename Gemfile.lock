@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    cuprite-downloads (0.2.0)
+    cuprite-downloads (0.2.1)
       cuprite
 
 GEM
