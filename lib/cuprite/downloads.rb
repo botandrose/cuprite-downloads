@@ -34,6 +34,9 @@ module Capybara
 
       def [] filename, wait: Capybara.default_max_wait_time
         Capybara.current_session.document.synchronize(wait, errors: [NotFound]) do
+          # Chrome holds the final name with an empty file until it renames the .crdownload over it.
+          raise NotFound.new("#{filename} is still downloading") if pathname.join("#{filename}.crdownload").exist?
+
           begin
             File.open(pathname.join(filename))
           rescue Errno::ENOENT
